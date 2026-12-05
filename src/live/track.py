@@ -50,7 +50,13 @@ def check_fingerprints():
     alpha = json.load(open(os.path.join(ROOT, "docs/models/sog_results.json")))["alpha"]["20262027"]["gbm"]
     f = RULES["sog"]["fingerprint"]
     assert len(fp) == f["rows_to_cutoff"], ("sog rows changed", len(fp))
-    assert np.isclose(fp.mu_gbm.mean(), f["mean_mu_gbm_to_cutoff"], atol=1e-7), ("sog model changed", fp.mu_gbm.mean())
+    if not np.isclose(fp.mu_gbm.mean(), f["mean_mu_gbm_to_cutoff"], atol=1e-7):
+        # Decision 41: games of the cutoff day lacked team context at the freeze, so a
+        # later refresh moves them; check the frozen model on the games before that day.
+        add = json.load(open(os.path.join(ROOT, "docs/live/fingerprint_addendum_v2.json")))["sog"]
+        fa = sog[(sog.season == 20262027) & (sog.game_date <= add["through"])]
+        assert len(fa) == add["rows"], ("sog rows changed", len(fa))
+        assert np.isclose(fa.mu_gbm.mean(), add["mean_mu_gbm"], atol=1e-7), ("sog model changed", fa.mu_gbm.mean())
     assert np.isclose(alpha, f["alpha_20262027_gbm"]), ("sog alpha changed", alpha)
     f = RULES["puck_line"]["fingerprint"]
     g = pd.read_parquet(os.path.join(ROOT, "data/models/game_predictions_probable.parquet"))

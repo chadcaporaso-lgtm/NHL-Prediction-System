@@ -1,0 +1,13 @@
+{
+  "decision": 41,
+  "added_on": "2026-12-05",
+  "approved_by": "project owner, 2026-12-05",
+  "applies_to": "docs/live/frozen_rules_v2.json (sog fingerprint only; the betting rules are unchanged)",
+  "reason": "At the freeze the newest team-game data ended on 2026-11-05, so the three games of 2026-11-06 had no team or opposing-goalie context. Later refreshes fill that context, which moves those 108 predictions and the frozen mean over games to 2026-11-06. The model (trained on seasons before 2026-27) is unchanged.",
+  "sog": {
+    "through": "2026-11-05",
+    "rows": 9218,
+    "mean_mu_gbm": 1.5150719274505253,
+    "computed_from": "the 2026-11-07 refresh, the data the rule was frozen on; on that data the original fingerprint (9323 rows, mean 1.51570959) reproduces exactly"
+  }
+}
