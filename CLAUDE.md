@@ -119,7 +119,14 @@ the manifest, then `python3 run.py update <date>`. Commit
 `docs/live/tracking.json` and the redrawn `docs/figures/`, and add the week
 to the README. Treat the result as meaningful after about 500 bets.
 
-## Current state (2026-11-09, end of fourth session)
+The refresh can also run in the cloud session itself (the environment allows
+api.nhle.com, api-web.nhle.com and moneypuck.com): copy
+`colab_weekly_refresh.py`, point `ROOT` at a local folder, stub
+`google.colab`, and copy the results into `data/live/<date>/`. The weekly
+update needs the freeze snapshot `data/live/2026-11-07/` (in every core
+bundle) because it pins MoneyPuck history to it (decision 42).
+
+## Current state (2026-12-05, fifth session)
 
 - Data audit done (findings D-1, D-2, O-1 to O-7, goalie and live-feed checks).
 - Models: shots on goal (no demonstrated edge: +8.3% on 907 held-out 2026-27
@@ -149,10 +156,12 @@ to the README. Treat the result as meaningful after about 500 bets.
   and close (slope 0.21, SE 0.007), but bets at the open lose to the fair
   close on price (CLV -2.1 points); opening-price profit comes mainly from
   lines that later moved. Not adopted (decision 30).
-- Live test: rules version 2 frozen on 2026-11-07 (puck line on the
-  probable-starter model, games after 2026-11-07); no games graded yet. The
-  newest data (refresh 2026-11-07) ends on 2026-11-05 for team and goalie
-  lines and 2026-11-06 for skaters.
+- Live test graded to 2026-12-04 (README 4c): shots on goal 575 bets,
+  +1.6% ROI (SE 3.4%), past the 500-bet mark, no edge shown; puck line 108
+  bets, +1.1% (SE 9.0%), too few to judge. Decisions 41-42 (owner-approved):
+  narrower shots fingerprint check, MoneyPuck history pinned to the freeze.
+  SportsGameOdds key is a network secret on the Default environment
+  (header x-api-key); work branch `claude/project-thread-d11lgm`.
 - Repository is public. `main` was rewritten to remove purchased data. The
   old branch `claude/peaceful-volta-mygk7c` is deleted (2026-11-09); only
   pull request #1's hidden ref (`refs/pull/1/head`) still holds it, and the

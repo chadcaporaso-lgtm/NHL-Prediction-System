@@ -1,52 +1,52 @@
 {
-  "events": 998,
-  "matched_completed_games": 907,
+  "events": 1197,
+  "matched_completed_games": 1109,
   "date_range": [
     "2026-01-16",
-    "2026-11-05"
+    "2026-12-04"
   ],
   "by_season": {
     "20252026": 646,
-    "20262027": 261
+    "20262027": 463
   },
   "by_game_type": {
-    "2": 825,
+    "2": 1027,
     "3": 82
   },
   "moneyline": {
-    "games": 907,
-    "home_win_rate": 0.527,
-    "close_log_loss": 0.6662,
-    "open_log_loss": 0.6747,
-    "constant_log_loss": 0.6917,
-    "median_margin": 0.0417,
+    "games": 1109,
+    "home_win_rate": 0.5131,
+    "close_log_loss": 0.6665,
+    "open_log_loss": 0.6764,
+    "constant_log_loss": 0.6928,
+    "median_margin": 0.0418,
     "abs_close_odds_over_1000": 0
   },
   "puck_line": {
-    "games": 907,
-    "line_consistent": 907,
+    "games": 1109,
+    "line_consistent": 1109,
     "home_line_counts": {
-      "-1.5": 586,
-      "1.5": 321
+      "-1.5": 712,
+      "1.5": 397
     },
-    "home_cover_rate": 0.4432,
-    "close_log_loss": 0.6394,
-    "constant_log_loss": 0.6867,
+    "home_cover_rate": 0.44,
+    "close_log_loss": 0.6411,
+    "constant_log_loss": 0.6859,
     "median_margin": 0.0432
   },
   "totals": {
-    "games": 907,
-    "pushes": 19,
+    "games": 1109,
+    "pushes": 20,
     "line_counts": {
-      "6.5": 437,
-      "5.5": 271,
-      "6.0": 196,
+      "6.5": 573,
+      "5.5": 329,
+      "6.0": 204,
       "7.0": 2,
       "7.5": 1
     },
-    "over_rate": 0.5113,
-    "close_log_loss": 0.6876,
-    "constant_log_loss": 0.6929,
+    "over_rate": 0.5069,
+    "close_log_loss": 0.6891,
+    "constant_log_loss": 0.6931,
     "median_margin": 0.0471
   }
 }

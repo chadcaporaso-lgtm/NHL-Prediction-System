@@ -300,6 +300,31 @@ end to end on a fresh machine: every committed results file came out
 identical, and the charts are now written with fixed ids so reruns do not
 change them.
 
+**4c. First graded weeks, games to 2026-12-04 (graded 2026-12-05).**
+Odds history was re-downloaded (SportsGameOdds, 2026-01-16 to 2026-12-04)
+and the season data refreshed to 2026-12-04 in the cloud session itself.
+
+| Rule | Bets | Won | Units | ROI | SE (game-clustered) | Log loss, model vs market |
+|---|---|---|---|---|---|---|
+| Shots on goal (games after 2026-11-06) | 575 | 347 | +8.97 | +1.6% | 3.4% | blend 0.6746 vs 0.6760 on 4,208 lines |
+| Puck line (games after 2026-11-07) | 108 | 63 | +1.19 | +1.1% | 9.0% | 0.6499 vs 0.6551 on 187 games |
+
+Neither result is distinguishable from zero. The shots rule has passed the
+500-bet mark set in advance; its ROI is within half a standard error of
+break-even, so the live test does not confirm the +8.3% held-out result and
+agrees with the older-season lines (decision 33). The puck-line model beats
+the closing price on log loss so far, but 108 bets are far too few to judge.
+Week by week: `docs/live/tracking.json`.
+
+Two safety-check findings, both approved by the owner (decisions 41, 42):
+the three games of the cutoff day had no team context at the freeze, so the
+shots fingerprint is now checked on games before that day; and MoneyPuck
+revised 14,308 values in games already played, so MoneyPuck history before
+the freeze is pinned to the freeze-day download
+(`src/live/pin_moneypuck_snapshot.py`, `docs/live/moneypuck_revisions.json`).
+On the freeze-day data both frozen models reproduce their fingerprints
+exactly.
+
 ### Phase 5: Portfolio write-up
 
 **5a. Case study page (2026-11-07).** [docs/portfolio/index.html](docs/portfolio/index.html):

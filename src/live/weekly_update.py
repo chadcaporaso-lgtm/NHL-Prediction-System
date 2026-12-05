@@ -40,6 +40,7 @@ first = (date.fromisoformat(newest) + timedelta(days=1)).isoformat()
 yesterday = (date.today() - timedelta(days=1)).isoformat()
 if first <= yesterday:
     run("src/ingest/fetch_sgo_events.py", first, yesterday)
+run("src/live/pin_moneypuck_snapshot.py", REFRESH)  # decision 42
 run("src/ingest/extract_sgo_props.py")
 run("src/ingest/extract_sgo_game_odds.py")
 run("src/audit/audit_live_feed.py", REFRESH)
