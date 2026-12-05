@@ -1,6 +1,7 @@
 # NHL Prediction System
 
 [![CI](https://github.com/chadcaporaso-lgtm/NHL-Prediction-System/actions/workflows/ci.yml/badge.svg)](https://github.com/chadcaporaso-lgtm/NHL-Prediction-System/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Machine learning models for NHL betting markets: moneyline, puck line, total
 goals, and player props for shots on goal and points. Every model is trained
@@ -12,9 +13,10 @@ recording what was done, what was found, and the numbers behind it. Decisions
 and their reasons are logged in [docs/decision-log.md](docs/decision-log.md).
 
 **Status:** data audit, models and backtests done (phases 1-3, 6); live test
-of two pre-registered betting rules running since 2026-11-07 (phase 4). The
-shots-on-goal model adds information to the closing price; the other markets
-show no edge. See [Results at a glance](#results-at-a-glance).
+of two pre-registered betting rules running since 2026-11-07 (phase 4),
+graded to 2026-12-04. The shots-on-goal rule passed its 500-bet mark at
++1.6% ROI (SE 3.4%), which does not confirm an edge; the puck-line rule has
+108 bets. See [Results at a glance](#results-at-a-glance) and phase 4c.
 
 ## How to run
 
@@ -43,6 +45,14 @@ NHL's public APIs. Expected goals and game-by-game player and team data from
 [MoneyPuck.com](https://moneypuck.com). Closing odds from SportsGameOdds and
 PuckAPI. None of the data is in this repository; the code shows how to
 obtain it.
+
+## License and citation
+
+The code and documentation are released under the [MIT License](LICENSE)
+(copyright Chad Caporaso): you may reuse them, but you must keep the
+copyright and license notice. The license does not cover the data sources
+above, which have their own terms. To cite this project, use GitHub's
+"Cite this repository" button ([CITATION.cff](CITATION.cff)).
 
 ## Project goals
 

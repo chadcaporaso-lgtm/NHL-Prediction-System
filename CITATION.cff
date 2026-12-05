@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or its methods, please cite it as below."
+title: "NHL Prediction System: audited data, walk-forward models and a pre-registered live test for NHL betting markets"
+type: software
+authors:
+  - given-names: Chad
+    family-names: Caporaso
+repository-code: "https://github.com/chadcaporaso-lgtm/NHL-Prediction-System"
+license: MIT
+date-released: 2026-12-05
+keywords:
+  - ice hockey
+  - sports analytics
+  - sports betting
+  - walk-forward validation
+  - forecasting
