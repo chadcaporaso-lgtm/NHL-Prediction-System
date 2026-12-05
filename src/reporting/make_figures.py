@@ -10,6 +10,7 @@ figures can be regenerated after any rerun:  python3 src/reporting/make_figures.
   sog_walk_forward.svg      shots model vs baseline log-likelihood by season
   tie_rate.svg              regulation ties: actual vs independent Poisson vs tie-adjusted
   elo_vs_models.svg         moneyline log loss by season: Elo, game model, constant
+  live_test_profit.svg      frozen live-test rules: cumulative profit against the range luck alone gives
 """
 
 from __future__ import annotations
@@ -225,6 +226,48 @@ def elo_vs_models():
     save(fig, "elo_vs_models.svg", "docs/models/elo_eval.json (src/models/elo_eval.py)")
 
 
+def live_test_profit():
+    """Cumulative profit of each frozen rule, bet by bet, inside a 95% band for a rule with no edge.
+
+    The band is +/-1.96 x the game-clustered standard error of total profit, scaled by sqrt(bets / total bets).
+    """
+    t = json.load(open(os.path.join(ROOT, "docs/live/tracking.json")))
+    rules = [("sog", "Shots on goal", "after 2026-11-06"), ("puck_line", "Puck line", "after 2026-11-07")]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True)
+    lim = 0
+    for ax, (key, name, window) in zip(axes, rules):
+        path = os.path.join(ROOT, f"data/live/ledger_{key}.parquet")
+        b = pd.read_parquet(path) if os.path.exists(path) else pd.DataFrame(columns=["game_date", "profit"])
+        b = b.sort_values("game_date", kind="stable")
+        n = np.arange(0, len(b) + 1)
+        units = np.concatenate([[0.0], b.profit.astype(float).cumsum().values])
+        c = t[key]["cumulative"]
+        se_total = (c.get("roi_se_game_clustered") or 0) * max(len(b), 1)
+        band = 1.96 * se_total * np.sqrt(n / max(len(b), 1))
+        lim = max(lim, band.max() if len(b) else 1, np.abs(units).max())
+        ax.fill_between(n, -band, band, color=MUTED, alpha=0.45, lw=0, label="95% range with no edge")
+        ax.axhline(0, color=INK3, lw=1)
+        ax.plot(n, units, color=BLUE, lw=2, label="Cumulative profit")
+        if len(b):
+            ax.annotate(f"{units[-1]:+.2f} units", (n[-1], units[-1]), xytext=(-6, 10), textcoords="offset points",
+                        ha="right", color=BLUE, fontsize=10, fontweight="bold")
+        roi = c.get("roi")
+        stat = f"{len(b)} bets, ROI {roi:+.1%} (SE {c.get('roi_se_game_clustered', 0):.1%})" if len(b) else "no bets yet"
+        ax.set_title(name, pad=22, fontsize=12.5)
+        subtitle(ax, f"Games {window}: {stat}")
+        ax.set_xlabel("Bets placed, in date order")
+        ax.grid(axis="x", visible=False)
+        ax.set_xlim(0, max(len(b), 1))
+    axes[0].set_ylabel("Profit in units (1 unit staked per bet)")
+    axes[0].set_ylim(-lim * 1.1, lim * 1.1)
+    axes[0].legend(loc="lower left")
+    last = max((t[k].get("last_graded_game_date") or "") for k, _, _ in rules)
+    fig.suptitle(f"Live test: profit is inside the range luck alone produces (graded to {last})", x=0.01, ha="left",
+                 fontsize=14, fontweight="bold", color=INK, y=1.04)
+    save(fig, "live_test_profit.svg", "docs/live/tracking.json and data/live/ledger_*.parquet (src/live/track.py)")
+
+
 if __name__ == "__main__":
-    for f in [elo_power_ranking, elo_history, market_gap, sog_calibration, sog_walk_forward, tie_rate, elo_vs_models]:
+    for f in [elo_power_ranking, elo_history, market_gap, sog_calibration, sog_walk_forward, tie_rate, elo_vs_models,
+              live_test_profit]:
         f()

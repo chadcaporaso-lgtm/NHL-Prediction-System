@@ -76,6 +76,11 @@ negative binomial).
 
 ## Results at a glance
 
+![Live test profit against the range luck alone produces](docs/figures/live_test_profit.svg)
+
+The live test so far: both frozen rules are slightly ahead, but well inside the 95% range a rule
+with no edge would produce. The chart is redrawn by each weekly update.
+
 ![Distance from the closing line by market](docs/figures/market_gap.svg)
 
 | | |
@@ -85,7 +90,8 @@ negative binomial).
 More charts: [shots-on-goal walk-forward gain](docs/figures/sog_walk_forward.svg),
 [regulation ties](docs/figures/tie_rate.svg), [Elo history](docs/figures/elo_history.svg),
 [Elo against the game model](docs/figures/elo_vs_models.svg). All are drawn by
-`src/reporting/make_figures.py` from the results files in `docs/models/`.
+`src/reporting/make_figures.py` from the results files in `docs/models/` and,
+for the live test, `docs/live/tracking.json` with the local bet ledgers.
 
 ## Project history
 
@@ -324,7 +330,9 @@ Neither result is distinguishable from zero. The shots rule has passed the
 break-even, so the live test does not confirm the +8.3% held-out result and
 agrees with the older-season lines (decision 33). The puck-line model beats
 the closing price on log loss so far, but 108 bets are far too few to judge.
-Week by week: `docs/live/tracking.json`.
+Week by week: `docs/live/tracking.json`; bet by bet:
+[live test profit chart](docs/figures/live_test_profit.svg) (band: plus or
+minus 1.96 game-clustered standard errors, scaled to the bets placed so far).
 
 Two safety-check findings, both approved by the owner (decisions 41, 42):
 the three games of the cutoff day had no team context at the freeze, so the

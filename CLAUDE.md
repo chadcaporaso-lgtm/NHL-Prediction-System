@@ -113,6 +113,11 @@ copy in the owner's private Drive.
 
 ## Weekly routine (live test)
 
+When the owner says "run the weekly update", do this routine in the cloud
+session (refresh as described below, `python3 run.py update <date>`, commit
+the results on the work branch, open a pull request and report the new
+totals). Keep doing it weekly until the puck line reaches 500 bets.
+
 Owner runs `src/ingest/colab_weekly_refresh.py`; download the parts from
 `01_raw/_transfer_3mb/live_<date>/` into `data/live/<date>/`, verify against
 the manifest, then `python3 run.py update <date>`. Commit
