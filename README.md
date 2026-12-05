@@ -1,6 +1,7 @@
 # NHL Prediction System
 
 [![CI](https://github.com/chadcaporaso-lgtm/NHL-Prediction-System/actions/workflows/ci.yml/badge.svg)](https://github.com/chadcaporaso-lgtm/NHL-Prediction-System/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Machine learning models for NHL betting markets: moneyline, puck line, total
 goals, and player props for shots on goal and points. Every model is trained
@@ -12,9 +13,10 @@ recording what was done, what was found, and the numbers behind it. Decisions
 and their reasons are logged in [docs/decision-log.md](docs/decision-log.md).
 
 **Status:** data audit, models and backtests done (phases 1-3, 6); live test
-of two pre-registered betting rules running since 2026-11-07 (phase 4). The
-shots-on-goal model adds information to the closing price; the other markets
-show no edge. See [Results at a glance](#results-at-a-glance).
+of two pre-registered betting rules running since 2026-11-07 (phase 4),
+graded to 2026-12-04. The shots-on-goal rule passed its 500-bet mark at
++1.6% ROI (SE 3.4%), which does not confirm an edge; the puck-line rule has
+108 bets. See [Results at a glance](#results-at-a-glance) and phase 4c.
 
 ## How to run
 
@@ -43,6 +45,14 @@ NHL's public APIs. Expected goals and game-by-game player and team data from
 [MoneyPuck.com](https://moneypuck.com). Closing odds from SportsGameOdds and
 PuckAPI. None of the data is in this repository; the code shows how to
 obtain it.
+
+## License and citation
+
+The code and documentation are released under the [MIT License](LICENSE)
+(copyright Chad Caporaso): you may reuse them, but you must keep the
+copyright and license notice. The license does not cover the data sources
+above, which have their own terms. To cite this project, use GitHub's
+"Cite this repository" button ([CITATION.cff](CITATION.cff)).
 
 ## Project goals
 
@@ -299,6 +309,31 @@ unchanged. Version 1 is kept (decision 29). The weekly run was also checked
 end to end on a fresh machine: every committed results file came out
 identical, and the charts are now written with fixed ids so reruns do not
 change them.
+
+**4c. First graded weeks, games to 2026-12-04 (graded 2026-12-05).**
+Odds history was re-downloaded (SportsGameOdds, 2026-01-16 to 2026-12-04)
+and the season data refreshed to 2026-12-04 in the cloud session itself.
+
+| Rule | Bets | Won | Units | ROI | SE (game-clustered) | Log loss, model vs market |
+|---|---|---|---|---|---|---|
+| Shots on goal (games after 2026-11-06) | 575 | 347 | +8.97 | +1.6% | 3.4% | blend 0.6746 vs 0.6760 on 4,208 lines |
+| Puck line (games after 2026-11-07) | 108 | 63 | +1.19 | +1.1% | 9.0% | 0.6499 vs 0.6551 on 187 games |
+
+Neither result is distinguishable from zero. The shots rule has passed the
+500-bet mark set in advance; its ROI is within half a standard error of
+break-even, so the live test does not confirm the +8.3% held-out result and
+agrees with the older-season lines (decision 33). The puck-line model beats
+the closing price on log loss so far, but 108 bets are far too few to judge.
+Week by week: `docs/live/tracking.json`.
+
+Two safety-check findings, both approved by the owner (decisions 41, 42):
+the three games of the cutoff day had no team context at the freeze, so the
+shots fingerprint is now checked on games before that day; and MoneyPuck
+revised 14,308 values in games already played, so MoneyPuck history before
+the freeze is pinned to the freeze-day download
+(`src/live/pin_moneypuck_snapshot.py`, `docs/live/moneypuck_revisions.json`).
+On the freeze-day data both frozen models reproduce their fingerprints
+exactly.
 
 ### Phase 5: Portfolio write-up
 

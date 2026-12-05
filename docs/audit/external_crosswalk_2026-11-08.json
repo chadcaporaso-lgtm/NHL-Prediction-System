@@ -1,12 +1,12 @@
 {
   "file_sha256": "f324cc328e664cbee4b8f5cf396663ae518514d56a61b6813cbe811849eeaee6",
   "file_games": 282,
-  "schedule_ends": "2026-11-05",
-  "pending_after_schedule": 21,
-  "new_rows": 261,
-  "matched_by_start_time": 260,
+  "schedule_ends": "2026-12-04",
+  "pending_after_schedule": 0,
+  "new_rows": 282,
+  "matched_by_start_time": 281,
   "matched_by_date": 1,
-  "scores_agree": 261,
+  "scores_agree": 282,
   "overlap_with_v2_crosswalk": 184,
   "official_id_identical": 184,
   "revisions_vs_v2_copy": {
@@ -43,54 +43,9 @@
       "max_abs_change": 0.0
     }
   },
-  "revisions_vs_previous_owner_file": {
-    "shared_games": 231,
-    "columns": {
-      "open_home_win_prob": {
-        "changed": 88,
-        "max_abs_change": 0.0114
-      },
-      "close_home_win_prob": {
-        "changed": 70,
-        "max_abs_change": 0.0033
-      },
-      "close_spread_home": {
-        "changed": 1,
-        "max_abs_change": 3.0
-      },
-      "close_home_cover_prob": {
-        "changed": 81,
-        "max_abs_change": 0.4032
-      },
-      "open_total": {
-        "changed": 11,
-        "max_abs_change": 0.5
-      },
-      "close_total": {
-        "changed": 7,
-        "max_abs_change": 0.5
-      },
-      "close_over_prob": {
-        "changed": 77,
-        "max_abs_change": 0.0643
-      },
-      "bookmakers": {
-        "changed": 130,
-        "max_abs_change": 1.0
-      },
-      "home_score": {
-        "changed": 0,
-        "max_abs_change": 0.0
-      },
-      "away_score": {
-        "changed": 0,
-        "max_abs_change": 0.0
-      }
-    }
-  },
-  "new_games": 77,
+  "new_games": 98,
   "output_rows": {
     "2025-26": 1394,
-    "2026-27": 261
+    "2026-27": 282
   }
 }

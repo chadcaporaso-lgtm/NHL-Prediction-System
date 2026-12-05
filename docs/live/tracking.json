@@ -6,27 +6,131 @@
   },
   "sog": {
     "all_lines": {
-      "lines": 0,
-      "games": 0,
-      "log_loss_market": null,
-      "log_loss_blend": null
+      "lines": 4208,
+      "games": 199,
+      "log_loss_market": 0.6759832003787903,
+      "log_loss_blend": 0.6746349638379888
     },
     "cumulative": {
-      "bets": 0
+      "bets": 575,
+      "games": 175,
+      "wins": 347,
+      "units": 8.97,
+      "roi": 0.0156,
+      "roi_se_game_clustered": 0.0342,
+      "mean_edge": 0.0604
     },
-    "by_week": {},
-    "last_graded_game_date": null
+    "by_week": {
+      "2026-11-02/2026-11-08": {
+        "bets": 52,
+        "games": 16,
+        "wins": 31,
+        "units": 1.15,
+        "roi": 0.0221,
+        "roi_se_game_clustered": 0.0973,
+        "mean_edge": 0.0637
+      },
+      "2026-11-09/2026-11-15": {
+        "bets": 128,
+        "games": 43,
+        "wins": 76,
+        "units": 1.71,
+        "roi": 0.0134,
+        "roi_se_game_clustered": 0.0744,
+        "mean_edge": 0.0645
+      },
+      "2026-11-16/2026-11-22": {
+        "bets": 139,
+        "games": 42,
+        "wins": 86,
+        "units": 5.42,
+        "roi": 0.039,
+        "roi_se_game_clustered": 0.0597,
+        "mean_edge": 0.0561
+      },
+      "2026-11-23/2026-11-29": {
+        "bets": 158,
+        "games": 44,
+        "wins": 91,
+        "units": -7.46,
+        "roi": -0.0472,
+        "roi_se_game_clustered": 0.0772,
+        "mean_edge": 0.0623
+      },
+      "2026-11-30/2026-12-06": {
+        "bets": 98,
+        "games": 30,
+        "wins": 63,
+        "units": 8.14,
+        "roi": 0.0831,
+        "roi_se_game_clustered": 0.0773,
+        "mean_edge": 0.0565
+      }
+    },
+    "last_graded_game_date": "2026-12-04"
   },
   "puck_line": {
     "all_lines": {
-      "games": 0,
-      "log_loss_market": null,
-      "log_loss_model": null
+      "games": 187,
+      "log_loss_market": 0.6550893065558544,
+      "log_loss_model": 0.6499475231773847
     },
     "cumulative": {
-      "bets": 0
+      "bets": 108,
+      "games": 108,
+      "wins": 63,
+      "units": 1.19,
+      "roi": 0.0111,
+      "roi_se_game_clustered": 0.0903,
+      "mean_edge": 0.0427
     },
-    "by_week": {},
-    "last_graded_game_date": null
+    "by_week": {
+      "2026-11-02/2026-11-08": {
+        "bets": 3,
+        "games": 3,
+        "wins": 2,
+        "units": 1.42,
+        "roi": 0.474,
+        "roi_se_game_clustered": 0.8348,
+        "mean_edge": 0.0262
+      },
+      "2026-11-09/2026-11-15": {
+        "bets": 24,
+        "games": 24,
+        "wins": 10,
+        "units": -7.4,
+        "roi": -0.3083,
+        "roi_se_game_clustered": 0.1781,
+        "mean_edge": 0.0446
+      },
+      "2026-11-16/2026-11-22": {
+        "bets": 28,
+        "games": 28,
+        "wins": 19,
+        "units": 3.17,
+        "roi": 0.1133,
+        "roi_se_game_clustered": 0.1604,
+        "mean_edge": 0.039
+      },
+      "2026-11-23/2026-11-29": {
+        "bets": 33,
+        "games": 33,
+        "wins": 21,
+        "units": 3.45,
+        "roi": 0.1045,
+        "roi_se_game_clustered": 0.164,
+        "mean_edge": 0.0436
+      },
+      "2026-11-30/2026-12-06": {
+        "bets": 20,
+        "games": 20,
+        "wins": 11,
+        "units": 0.55,
+        "roi": 0.0275,
+        "roi_se_game_clustered": 0.2349,
+        "mean_edge": 0.0465
+      }
+    },
+    "last_graded_game_date": "2026-12-04"
   }
 }

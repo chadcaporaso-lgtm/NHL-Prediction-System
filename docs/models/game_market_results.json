@@ -8,11 +8,11 @@
       "constant": 0.6924
     },
     "external|ml|20262027": {
-      "games": 261,
-      "market": 0.6477,
-      "model_raw": 0.655,
-      "model_cal": 0.6527,
-      "constant": 0.6851
+      "games": 282,
+      "market": 0.6426,
+      "model_raw": 0.6491,
+      "model_cal": 0.6456,
+      "constant": 0.684
     },
     "external|pl|20252026": {
       "games": 1385,
@@ -22,11 +22,11 @@
       "constant": 0.6877
     },
     "external|pl|20262027": {
-      "games": 257,
-      "market": 0.6434,
-      "model_raw": 0.6528,
-      "model_cal": 0.6424,
-      "constant": 0.6849
+      "games": 276,
+      "market": 0.6445,
+      "model_raw": 0.6543,
+      "model_cal": 0.6433,
+      "constant": 0.688
     },
     "external|tot|20252026": {
       "games": 1338,
@@ -36,11 +36,11 @@
       "constant": 0.6931
     },
     "external|tot|20262027": {
-      "games": 260,
-      "market": 0.6925,
-      "model_raw": 0.6983,
-      "model_cal": 0.7024,
-      "constant": 0.6924
+      "games": 281,
+      "market": 0.6936,
+      "model_raw": 0.7018,
+      "model_cal": 0.7036,
+      "constant": 0.6921
     },
     "sgo|ml|20252026": {
       "games": 646,
@@ -50,11 +50,11 @@
       "constant": 0.6928
     },
     "sgo|ml|20262027": {
-      "games": 261,
-      "market": 0.647,
-      "model_raw": 0.655,
-      "model_cal": 0.6527,
-      "constant": 0.6851
+      "games": 463,
+      "market": 0.656,
+      "model_raw": 0.6629,
+      "model_cal": 0.6611,
+      "constant": 0.6928
     },
     "sgo|pl|20252026": {
       "games": 646,
@@ -64,11 +64,11 @@
       "constant": 0.6855
     },
     "sgo|pl|20262027": {
-      "games": 261,
-      "market": 0.6428,
-      "model_raw": 0.653,
-      "model_cal": 0.6421,
-      "constant": 0.6893
+      "games": 463,
+      "market": 0.6455,
+      "model_raw": 0.6553,
+      "model_cal": 0.6435,
+      "constant": 0.6866
     },
     "sgo|tot|20252026": {
       "games": 627,
@@ -78,11 +78,11 @@
       "constant": 0.693
     },
     "sgo|tot|20262027": {
-      "games": 261,
-      "market": 0.6905,
-      "model_raw": 0.6962,
-      "model_cal": 0.6987,
-      "constant": 0.6923
+      "games": 462,
+      "market": 0.6928,
+      "model_raw": 0.6972,
+      "model_cal": 0.6981,
+      "constant": 0.6931
     }
   },
   "blend": {
@@ -99,26 +99,26 @@
         0.2719
       ],
       "test_external": {
-        "games": 261,
-        "market": 0.6477,
-        "model": 0.6527,
-        "blend": 0.653
+        "games": 282,
+        "market": 0.6426,
+        "model": 0.6456,
+        "blend": 0.6484
       },
       "test_sgo": {
-        "games": 261,
-        "market": 0.647,
-        "model": 0.6527,
-        "blend": 0.6524,
+        "games": 463,
+        "market": 0.656,
+        "model": 0.6611,
+        "blend": 0.6578,
         "roi_blend": {
           "0.02": {
-            "bets": 101,
-            "roi": -0.3428,
-            "se": 0.1103
+            "bets": 182,
+            "roi": -0.1546,
+            "se": 0.0897
           },
           "0.04": {
-            "bets": 1,
-            "roi": -1.0,
-            "se": null
+            "bets": 3,
+            "roi": 0.4667,
+            "se": 1.4667
           }
         }
       }
@@ -127,8 +127,8 @@
       "train_games": 1385,
       "coef_const_market_model": [
         -0.0719,
-        0.6927,
-        0.6125
+        0.6928,
+        0.6124
       ],
       "se": [
         0.059,
@@ -136,26 +136,26 @@
         0.3164
       ],
       "test_external": {
-        "games": 257,
-        "market": 0.6434,
-        "model": 0.6424,
-        "blend": 0.6413
+        "games": 276,
+        "market": 0.6445,
+        "model": 0.6433,
+        "blend": 0.6433
       },
       "test_sgo": {
-        "games": 261,
-        "market": 0.6428,
-        "model": 0.6421,
-        "blend": 0.6423,
+        "games": 463,
+        "market": 0.6455,
+        "model": 0.6435,
+        "blend": 0.6443,
         "roi_blend": {
           "0.02": {
-            "bets": 210,
-            "roi": -0.0195,
-            "se": 0.0517
+            "bets": 373,
+            "roi": -0.0144,
+            "se": 0.0384
           },
           "0.04": {
-            "bets": 151,
-            "roi": 0.0334,
-            "se": 0.0575
+            "bets": 267,
+            "roi": 0.0379,
+            "se": 0.0425
           }
         }
       }
@@ -165,7 +165,7 @@
       "coef_const_market_model": [
         -0.0028,
         2.6956,
-        0.0993
+        0.0994
       ],
       "se": [
         0.063,
@@ -173,26 +173,26 @@
         0.3049
       ],
       "test_external": {
-        "games": 260,
-        "market": 0.6925,
-        "model": 0.7024,
-        "blend": 0.7031
+        "games": 281,
+        "market": 0.6936,
+        "model": 0.7036,
+        "blend": 0.7062
       },
       "test_sgo": {
-        "games": 261,
-        "market": 0.6905,
-        "model": 0.6987,
-        "blend": 0.6975,
+        "games": 462,
+        "market": 0.6928,
+        "model": 0.6981,
+        "blend": 0.7029,
         "roi_blend": {
           "0.02": {
-            "bets": 226,
-            "roi": -0.0494,
-            "se": 0.0596
+            "bets": 394,
+            "roi": -0.0553,
+            "se": 0.0453
           },
           "0.04": {
-            "bets": 180,
-            "roi": -0.0425,
-            "se": 0.0662
+            "bets": 290,
+            "roi": -0.093,
+            "se": 0.0523
           }
         }
       }
@@ -201,53 +201,53 @@
   "roi_model_alone_sgo": {
     "ml": {
       "0.02": {
-        "bets": 602,
-        "roi": -0.0242,
-        "se": 0.0397
+        "bets": 730,
+        "roi": -0.0372,
+        "se": 0.0366
       },
       "0.04": {
-        "bets": 368,
-        "roi": -0.0067,
-        "se": 0.0513
+        "bets": 430,
+        "roi": -0.0282,
+        "se": 0.0472
       },
       "0.06": {
-        "bets": 191,
-        "roi": 0.0001,
-        "se": 0.0721
+        "bets": 219,
+        "roi": 0.0152,
+        "se": 0.0667
       }
     },
     "pl": {
       "0.02": {
-        "bets": 557,
-        "roi": -0.0012,
-        "se": 0.0427
+        "bets": 677,
+        "roi": 0.0054,
+        "se": 0.0384
       },
       "0.04": {
-        "bets": 308,
-        "roi": 0.0039,
-        "se": 0.0563
+        "bets": 357,
+        "roi": 0.0378,
+        "se": 0.0526
       },
       "0.06": {
-        "bets": 125,
-        "roi": -0.0233,
-        "se": 0.0836
+        "bets": 140,
+        "roi": 0.0383,
+        "se": 0.0819
       }
     },
     "tot": {
       "0.02": {
-        "bets": 635,
-        "roi": -0.1035,
-        "se": 0.0378
+        "bets": 744,
+        "roi": -0.0933,
+        "se": 0.035
       },
       "0.04": {
-        "bets": 331,
-        "roi": -0.1103,
-        "se": 0.0536
+        "bets": 376,
+        "roi": -0.1097,
+        "se": 0.0505
       },
       "0.06": {
-        "bets": 143,
-        "roi": -0.2379,
-        "se": 0.0811
+        "bets": 157,
+        "roi": -0.209,
+        "se": 0.0786
       }
     }
   }

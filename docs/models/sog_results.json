@@ -157,67 +157,67 @@
       "actual_zero_rate": 0.271
     },
     "20262027": {
-      "player_games": 9323,
-      "mean_shots": 1.5286,
+      "player_games": 16417,
+      "mean_shots": 1.5249,
       "baseline": {
-        "nb_log_lik_per_game": -1.53856,
-        "mae": 1.0158,
-        "pred_zero_rate": 0.2805
+        "nb_log_lik_per_game": -1.53854,
+        "mae": 1.0149,
+        "pred_zero_rate": 0.281
       },
       "glm": {
-        "nb_log_lik_per_game": -1.52863,
-        "mae": 1.0021,
-        "pred_zero_rate": 0.2703
-      },
-      "gbm": {
-        "nb_log_lik_per_game": -1.52596,
-        "mae": 0.9997,
+        "nb_log_lik_per_game": -1.5287,
+        "mae": 1.0003,
         "pred_zero_rate": 0.2716
       },
-      "actual_zero_rate": 0.2722
+      "gbm": {
+        "nb_log_lik_per_game": -1.52561,
+        "mae": 0.9982,
+        "pred_zero_rate": 0.2728
+      },
+      "actual_zero_rate": 0.2727
     }
   },
   "market": {
-    "lines": 15806,
-    "games": 910,
+    "lines": 20014,
+    "games": 1109,
     "median_margin": 0.0698,
-    "over_rate": 0.4697,
+    "over_rate": 0.4669,
     "line_counts": {
-      "1.5": 9726,
-      "2.5": 4970,
-      "3.5": 1025,
-      "0.5": 57,
-      "4.5": 28
+      "1.5": 12607,
+      "2.5": 6069,
+      "3.5": 1209,
+      "0.5": 94,
+      "4.5": 35
     },
-    "market_log_loss": 0.6815,
-    "constant_log_loss": 0.6913,
+    "market_log_loss": 0.6803,
+    "constant_log_loss": 0.691,
     "models": {
       "baseline": {
         "log_loss": 0.6873,
-        "mean_p_over": 0.4698,
-        "bets_edge_0.03": 10231,
-        "roi": -0.0445,
-        "roi_se_game_clustered": 0.0094,
-        "over_bets": 3680,
-        "under_bets": 6551
+        "mean_p_over": 0.4662,
+        "bets_edge_0.03": 13057,
+        "roi": -0.049,
+        "roi_se_game_clustered": 0.0082,
+        "over_bets": 4679,
+        "under_bets": 8378
       },
       "glm": {
-        "log_loss": 0.6844,
-        "mean_p_over": 0.4446,
-        "bets_edge_0.03": 10663,
-        "roi": -0.0214,
-        "roi_se_game_clustered": 0.0092,
-        "over_bets": 1262,
-        "under_bets": 9401
+        "log_loss": 0.6837,
+        "mean_p_over": 0.442,
+        "bets_edge_0.03": 13554,
+        "roi": -0.0286,
+        "roi_se_game_clustered": 0.008,
+        "over_bets": 1575,
+        "under_bets": 11979
       },
       "gbm": {
-        "log_loss": 0.6821,
-        "mean_p_over": 0.4549,
-        "bets_edge_0.03": 9668,
-        "roi": -0.0171,
-        "roi_se_game_clustered": 0.0095,
-        "over_bets": 1606,
-        "under_bets": 8062
+        "log_loss": 0.6813,
+        "mean_p_over": 0.4527,
+        "bets_edge_0.03": 12115,
+        "roi": -0.0191,
+        "roi_se_game_clustered": 0.0085,
+        "over_bets": 2039,
+        "under_bets": 10076
       }
     },
     "by_season": {
@@ -229,11 +229,11 @@
         "gbm_log_loss": 0.6844
       },
       "20262027": {
-        "lines": 5814,
-        "market_log_loss": 0.6796,
-        "baseline_log_loss": 0.6853,
-        "glm_log_loss": 0.6803,
-        "gbm_log_loss": 0.6781
+        "lines": 10022,
+        "market_log_loss": 0.6781,
+        "baseline_log_loss": 0.6861,
+        "glm_log_loss": 0.6807,
+        "gbm_log_loss": 0.6782
       }
     }
   }
